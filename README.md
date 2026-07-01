@@ -1,10 +1,10 @@
-# 🦟 Malaria Infected Cell Classification
+# Malaria Infected Cell Classification
 
 A deep learning web application that classifies malaria-infected blood cell images using a custom Convolutional Neural Network (CNN) built with PyTorch and served via a Flask API.
 
 ---
 
-## 📌 Overview
+## Overview
 
 Malaria is a life-threatening disease caused by parasites that infect red blood cells. This project automates the detection of malaria-infected cells from microscopy images, distinguishing between:
 
@@ -13,7 +13,7 @@ Malaria is a life-threatening disease caused by parasites that infect red blood 
 
 ---
 
-## 🧠 Model Architecture
+## Model Architecture
 
 A custom `MalariaCNN` built with PyTorch:
 
@@ -33,7 +33,7 @@ A custom `MalariaCNN` built with PyTorch:
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 MalariaClassification/
@@ -49,7 +49,7 @@ MalariaClassification/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -87,7 +87,7 @@ Then open your browser and navigate to `http://127.0.0.1:5000`.
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 The model was trained on the [Malaria Cell Images Dataset](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria) from the NIH, containing:
 - ~13,779 parasitized cell images
@@ -97,7 +97,7 @@ The model was trained on the [Malaria Cell Images Dataset](https://www.kaggle.co
 
 ---
 
-## 🔧 API Reference
+## API Reference
 
 ### `POST /predict`
 
@@ -115,7 +115,7 @@ Upload a cell image for classification.
 
 ---
 
-## 📓 Training
+## Training
 
 Open `MalariaClassificationModel.ipynb` in Jupyter Notebook or VS Code to retrain the model. The notebook covers:
 - Data loading & preprocessing
@@ -124,7 +124,7 @@ Open `MalariaClassificationModel.ipynb` in Jupyter Notebook or VS Code to retrai
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Deep Learning:** PyTorch, torchvision
 - **Web Framework:** Flask
@@ -133,14 +133,14 @@ Open `MalariaClassificationModel.ipynb` in Jupyter Notebook or VS Code to retrai
 
 ---
 
-## 👤 Author
+## Author
 
 **Saharsh Adusumalli**  
-📧 saharsh0201@gmail.com  
-🐙 [GitHub](https://github.com/SaharshAdusumalli)
+saharsh0201@gmail.com  
+[GitHub](https://github.com/SaharshAdusumalli)
 
 ---
 
-## 📄 License
+## License
 
 This project is open-source and available under the [MIT License](LICENSE).
