@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaria Cell Classifier</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f1117;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #1a1d27;
+            border: 1px solid #2a2d3a;
+            border-radius: 12px;
+            padding: 40px;
+            width: 420px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        p.subtitle {
+            font-size: 0.85rem;
+            color: #7a7f9a;
+            margin-bottom: 28px;
+        }
+
+        .upload-area {
+            border: 2px dashed #2a2d3a;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #5c6bc0;
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .upload-area label {
+            cursor: pointer;
+            color: #7a7f9a;
+            font-size: 0.9rem;
+        }
+
+        #preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 6px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #5c6bc0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #4a58a8;
+        }
+
+        button:disabled {
+            background: #2a2d3a;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        #result.parasitized {
+            background: rgba(239, 83, 80, 0.1);
+            border: 1px solid #ef5350;
+        }
+
+        #result.uninfected {
+            background: rgba(102, 187, 106, 0.1);
+            border: 1px solid #66bb6a;
+        }
+
+        #result .label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        #result.parasitized .label {
+            color: #ef5350;
+        }
+
+        #result.uninfected .label {
+            color: #66bb6a;
+        }
+
+        #result .confidence {
+            font-size: 0.85rem;
+            color: #7a7f9a;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Malaria Cell Classifier</h1>
+        <p class="subtitle">Upload a blood cell image to detect malaria infection</p>
+
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" accept="image/*">
+            <label>Click to upload a cell image</label>
+            <img id="preview" alt="Preview">
+        </div>
+
+        <button id="submitBtn" onclick="predict()" disabled>Classify</button>
+
+        <div id="result">
+            <div class="label" id="predictionLabel"></div>
+            <div class="confidence" id="confidenceLabel"></div>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById("fileInput");
+        const preview = document.getElementById("preview");
+        const submitBtn = document.getElementById("submitBtn");
+
+        fileInput.addEventListener("change", () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+            submitBtn.disabled = false;
+            document.getElementById("result").style.display = "none";
+        });
+
+        async function predict() {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Classifying...";
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const response = await fetch("/predict", { method: "POST", body: formData });
+            const data = await response.json();
+
+            const result = document.getElementById("result");
+            const label = document.getElementById("predictionLabel");
+            const confidence = document.getElementById("confidenceLabel");
+
+            result.className = data.prediction === "Parasitized" ? "parasitized" : "uninfected";
+            label.textContent = data.prediction;
+            confidence.textContent = `Confidence: ${(data.confidence * 100).toFixed(1)}%`;
+            result.style.display = "block";
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Classify";
+        }
+    </script>
+</body>
+
+</html>
